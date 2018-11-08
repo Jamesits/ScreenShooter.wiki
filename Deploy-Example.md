@@ -49,3 +49,22 @@ TimeoutStopSec=5min
 [Install]
 WantedBy=multi-user.target
 ```
+
+### Bugfix
+
+```shell
+chmod +x /var/ScreenShooter/.local-chromium/Linux-*/chrome-linux/chrome
+apt update
+# basically you need to install every dependency of Chromium
+apt install xorg libnss3 libxss1 libasound2
+```
+
+Don't launch as root
+```
+Nov 08 15:07:07 ScreenShooterBot dotnet[17908]: Exception:
+Nov 08 15:07:07 ScreenShooterBot dotnet[17908]: PuppeteerSharp.ChromiumProcessException: Failed to launch Chromium! [1108/150707.522503:ERROR:zygote_host_impl_linux.cc(89)] Running as root without --no-sandbox is not supported. See https://crbug.com/638180.
+Nov 08 15:07:07 ScreenShooterBot dotnet[17908]:    at PuppeteerSharp.ChromiumProcess.State.StartingState.StartCoreAsync(ChromiumProcess p)
+Nov 08 15:07:07 ScreenShooterBot dotnet[17908]:    at PuppeteerSharp.Launcher.LaunchAsync(LaunchOptions options)
+Nov 08 15:07:07 ScreenShooterBot dotnet[17908]:    at ScreenShooter.Actuator.HeadlessChromeActuator.CapturePage(String url, Guid sessionId) in D:\a\1\s\ScreenShooter.Actuator\HeadlessChromeActuator.cs:line 37
+Nov 08 15:07:07 ScreenShooterBot dotnet[17908]:    at ScreenShooter.Program.Connect(Object sender, EventArgs e) in D:\a\1\s\ScreenShooter\Program.cs:line 157
+```
