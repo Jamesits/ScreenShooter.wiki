@@ -59,6 +59,32 @@ apt update
 apt install xorg libnss3 libxss1 libasound2
 ```
 
+### Debugging log
+
+Config put under `/opt/ScreenShooter/NLog.config` (case sensitive)
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.nlog-project.org/schemas/NLog.xsd http://www.nlog-project.org/schemas/NLog.xsd"
+      autoReload="true"
+      throwExceptions="false"
+      internalLogLevel="Off" internalLogFile="c:\temp\nlog-internal.log">
+  <targets>
+    <target name="logconsole" xsi:type="Console" />
+    <target xsi:type="ColoredConsole" name="coloredConsole" useDefaultRowHighlightingRules="true" errorStream="true"
+            detectConsoleAvailable="false"
+            layout="${longdate}|${level:uppercase=true}|${logger:shortName=true}|${message}">
+    </target>
+  </targets>
+  <rules>
+    <logger name="*" minlevel="Debug" writeTo="coloredConsole" />
+  </rules>
+</nlog>
+```
+
 Don't launch as root
 ```
 Nov 08 15:07:07 ScreenShooterBot dotnet[17908]: Exception:
