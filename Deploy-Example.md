@@ -50,7 +50,9 @@ TimeoutStopSec=5min
 WantedBy=multi-user.target
 ```
 
-### Bugfix
+## Bugfix
+
+### Chrome runtime
 
 ```shell
 chmod +x /var/ScreenShooter/.local-chromium/Linux-*/chrome-linux/chrome
@@ -85,7 +87,10 @@ Config put under `/opt/ScreenShooter/NLog.config` (case sensitive)
 </nlog>
 ```
 
+### Notes
+
 Don't launch as root
+
 ```
 Nov 08 15:07:07 ScreenShooterBot dotnet[17908]: Exception:
 Nov 08 15:07:07 ScreenShooterBot dotnet[17908]: PuppeteerSharp.ChromiumProcessException: Failed to launch Chromium! [1108/150707.522503:ERROR:zygote_host_impl_linux.cc(89)] Running as root without --no-sandbox is not supported. See https://crbug.com/638180.
