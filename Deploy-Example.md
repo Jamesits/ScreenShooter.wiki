@@ -44,9 +44,9 @@ ExecStart=/opt/vstsagent/_work/_tool/dncs/2.1.403/x64/dotnet /opt/ScreenShooter/
 Environment=DOTNET_CLI_HOME=/tmp
 User=nobody
 WorkingDirectory=/var/ScreenShooter
-KillMode=process
-KillSignal=SIGTERM
 TimeoutStopSec=5min
+RestartSec=15
+Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
