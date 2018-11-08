@@ -1,3 +1,5 @@
+From a Ubuntu 18.04 server installation.
+
 ## Deploy
 
 ### Prepare Environments
