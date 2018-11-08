@@ -25,6 +25,7 @@ mkdir -p /opt/ScreenShooter
 cd /opt/ScreenShooter
 rm -rf ./*
 unzip $SYSTEM_ARTIFACTSDIRECTORY/ScreenShooter/ScreenShooter.zip
+ln -s /etc/ScreenShooter/NLog.config /opt/ScreenShooter
 systemctl start ScreenShooter.service
 systemctl status ScreenShooter.service
 ```
