@@ -82,7 +82,7 @@ Config put under `/opt/ScreenShooter/NLog.config` (case sensitive)
     <target name="logconsole" xsi:type="Console" />
     <target xsi:type="ColoredConsole" name="coloredConsole" useDefaultRowHighlightingRules="true" errorStream="true"
             detectConsoleAvailable="false"
-            layout="${longdate}|${level:uppercase=true}|${logger:shortName=true}|${message}">
+            layout="${level:uppercase=true}|${logger:shortName=true}|${message}">
     </target>
   </targets>
   <rules>
