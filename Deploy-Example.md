@@ -61,8 +61,8 @@ chmod +x /var/ScreenShooter/.local-chromium/Linux-*/chrome-linux/chrome
 apt update
 # basically you need to install every dependency of Chromium
 apt install xorg libnss3 libxss1 libasound2
-# you need a CJK font
-apt install fonts-wqy-zenhei
+# you need a CJK font and a emoji font to display some pages correctly
+apt install fonts-wqy-zenhei fonts-emojione
 ```
 
 ### Debugging log
