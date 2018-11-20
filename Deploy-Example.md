@@ -54,16 +54,22 @@ WantedBy=multi-user.target
 
 ## Bugfix
 
-### Chrome runtime
-
+### Unable to launch Chromium?
 ```shell
 chmod +x /var/ScreenShooter/.local-chromium/Linux-*/chrome-linux/chrome
+```
+
+### missing Chromium dependencies?
+
+```shell
 apt update
 # basically you need to install every dependency of Chromium
 apt install xorg libnss3 libxss1 libasound2
 # you need a CJK font and a emoji font to display some pages correctly
 apt install fonts-wqy-zenhei fonts-emojione
 ```
+
+or just install a Chromium from your package manager and all its dependencies will be pulled in.
 
 ### Debugging log
 
